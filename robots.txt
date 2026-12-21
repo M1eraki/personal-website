@@ -1,4 +1,1 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://alshedivat.github.io/al-folio/sitemap.xml
+Sitemap: https://m1eraki.github.io/personal-website/sitemap.xml
