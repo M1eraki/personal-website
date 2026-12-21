@@ -31,7 +31,7 @@ imagemagick:
   enabled: false
 YAML
 
-JEKYLL_ENV=production bundle exec jekyll build \
+JEKYLL_ENV=production bundle exec jekyll build --source . --baseurl /al-folio \
   --config "_config.yml,${override_file}" -d "${site}" >/dev/null
 
 tailwind_css="${site}/assets/css/tailwind.css"

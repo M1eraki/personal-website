@@ -1,0 +1,14 @@
+name: M1eraki
+github: https://github.com/M1eraki
+repository: https://github.com/M1eraki/personal-website
+# Optional fields appear only when filled in.
+email:
+cv:
+en:
+  bio: Welcome to my academic homepage. This is where I share my projects and experiments with code.
+  research:
+  publications: []
+zh:
+  bio: 欢迎来到我的学术主页。这里记录我的个人项目与编程实验。
+  research:
+  publications: []
