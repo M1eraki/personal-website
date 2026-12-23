@@ -35,6 +35,13 @@ async function check() {
       await page.route("https://**", (route) => route.abort());
       await page.goto(origin + base);
       for (const lang of ["en", "zh"]) {
+        const weights = await page
+          .locator("h1.post-title")
+          .evaluate((h) => [h, ...h.querySelectorAll("span")].map((el) => Number(getComputedStyle(el).fontWeight)));
+        assert(
+          weights.every((weight) => weight >= 700),
+          "Full name should be bold"
+        );
         assert.equal(await page.locator("html").getAttribute("lang"), lang);
         assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), page.url().replace(origin, "https://m1eraki.github.io"));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

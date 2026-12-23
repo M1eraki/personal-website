@@ -1,23 +1,50 @@
-# 改为 false 即可隐藏所有示例。填写实际信息后，相应的示例会自动隐藏。
 show_examples: false
-photo: # portrait.jpg，放在 homepage/assets/img/
+photo: chaopeng-ji.jpg
 email:
 github: https://github.com/M1eraki
 researchgate: https://www.researchgate.net/profile/Chaopeng-Ji
 scholar:
 orcid:
-cv: # cv.pdf，放在 homepage/assets/pdf/
+cv:
+degree: Doctor of Science
+appointments:
+  - dates: December 2025 – present
+    role: Postdoctoral researcher
+    institution: Institut Polytechnique de Paris
+    lab: CEREA, École nationale des ponts et chaussées, Paris, France
 en:
-  affiliation:
-  address:
+  affiliation: Postdoctoral researcher · Institut Polytechnique de Paris
+  address: |
+    CEREA
+    Paris, France
   bio: |
-    Welcome to my academic homepage. You can find my publications and contact me on [ResearchGate](https://www.researchgate.net/profile/Chaopeng-Ji). My code is available on [GitHub](https://github.com/M1eraki).
-  research:
-  news: []
+    I study how bursts of westerly winds over the tropical Pacific affect the development of El Niño. My work examines how representing these bursts in climate models changes our ability to simulate and predict the El Niño–Southern Oscillation (ENSO).
+
+    I also work on ensemble forecasting. I study how perturbations to initial conditions and model physics can represent forecast uncertainty, and how diffusion models can capture the variability of westerly wind bursts.
+  research: |
+    My current research focuses on interpreting AI weather models. I am particularly interested in which signals these models use to predict the onset of the Madden–Julian Oscillation (MJO).
+  news:
+    - date: "Aug 2026"
+      text: "Our [study of MJO initiation](https://www.researchgate.net/publication/408563211_MJO_Initiation_Predictability_in_an_AI-CNOP_Framework_Unraveling_Precursor_Signals_of_Primary_MJO_Events) appeared in *Advances in Atmospheric Sciences*."
+    - date: "Dec 2025"
+      text: "I began my postdoctoral research at Institut Polytechnique de Paris."
+    - date: "Jul 2025"
+      text: "Our [work on forecasting super El Niño events](https://www.researchgate.net/publication/394268734_Toward_skillful_forecasting_of_super_El_Nino_events_using_a_diffusion-based_westerly_wind_burst_parameterization) appeared in *npj Climate and Atmospheric Science*."
 zh:
-  affiliation:
-  address:
+  affiliation: 博士后研究员 · Institut Polytechnique de Paris
+  address: |
+    CEREA
+    法国巴黎
   bio: |
-    欢迎访问我的学术主页。你可以通过 [ResearchGate](https://www.researchgate.net/profile/Chaopeng-Ji) 查看我的论文或与我联系，也可以在 [GitHub](https://github.com/M1eraki) 浏览我的代码。
-  research:
-  news: []
+    我研究热带太平洋上的西风爆发如何影响厄尔尼诺事件的发展，尤其关注气候模式对西风爆发的描述如何影响厄尔尼诺–南方涛动（ENSO）的模拟和预测。
+
+    在集合预报方面，我研究如何通过初始场扰动和模式扰动刻画预报的不确定性，也探索如何用扩散模型描述西风爆发的变化。
+  research: |
+    我目前关注人工智能天气预报模型的可解释性，尤其希望了解模型利用哪些前兆信号来预测马登–朱利安振荡（MJO）的发生。
+  news:
+    - date: "2026 年 8 月"
+      text: "关于 [MJO 初生可预报性](https://www.researchgate.net/publication/408563211_MJO_Initiation_Predictability_in_an_AI-CNOP_Framework_Unraveling_Precursor_Signals_of_Primary_MJO_Events) 的研究发表于 *Advances in Atmospheric Sciences*。"
+    - date: "2025 年 12 月"
+      text: "在 Institut Polytechnique de Paris 开始博士后研究。"
+    - date: "2025 年 7 月"
+      text: "关于 [超级厄尔尼诺事件预测](https://www.researchgate.net/publication/394268734_Toward_skillful_forecasting_of_super_El_Nino_events_using_a_diffusion-based_westerly_wind_burst_parameterization) 的研究发表于 *npj Climate and Atmospheric Science*。"
