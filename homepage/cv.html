@@ -1,0 +1,19 @@
+---
+layout: page
+title: CV
+permalink: /cv/
+nav: true
+nav_order: 4
+---
+
+{% if site.data.profile.cv %}
+<a href="{{ site.data.profile.cv | prepend: '/assets/pdf/' | relative_url }}">Download CV (PDF)</a>
+{% elsif site.data.profile.show_examples %}
+<p>Example CV layout</p>
+<h2>Education</h2>
+<p>Year · Degree, University</p>
+<h2>Experience</h2>
+<p>Year · Position, Institution</p>
+{% else %}
+<p>CV not available yet.</p>
+{% endif %}

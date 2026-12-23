@@ -1,0 +1,26 @@
+---
+layout: page
+title: projects
+permalink: /projects/
+nav: true
+nav_order: 3
+---
+
+<link rel="stylesheet" href="{{ '/personal.css' | relative_url }}" />
+{% for project in site.data.projects %}
+<a class="work" href="{{ project.url | relative_url }}">
+  {% if project.image %}<img src="{{ project.image | relative_url }}" alt="" />{% endif %}
+  <div>
+    <strong>{{ project.en.title | escape }}</strong>
+    <p>{{ project.en.summary | escape }}</p>
+    {% if project.zh %}
+    <p lang="zh">{{ project.zh.title | escape }} · {{ project.zh.summary | escape }}</p>
+    {% endif %}
+  </div>
+</a>
+{% else %} {% if site.data.profile.show_examples %}
+<h2>Project title (example)</h2>
+<p>Research question, methods, results and links to the project’s code or dataset.</p>
+{% else %}
+<p>No projects listed yet.</p>
+{% endif %} {% endfor %}

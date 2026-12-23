@@ -18,7 +18,7 @@ const server = http.createServer((request, response) => {
   fs.createReadStream(file).pipe(response);
 });
 async function check() {
-  for (const name of ["blog", "cv", "_pages", "assets/pdf/example_pdf.pdf", "test", "AGENTS.md"]) {
+  for (const name of ["mountains", "_pages", "assets/pdf/example_pdf.pdf", "test", "AGENTS.md"]) {
     assert(!fs.existsSync(path.join(root, name)), name + " leaked into build");
   }
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -58,13 +58,15 @@ async function check() {
         await page.waitForLoadState("load");
       }
       assert.equal(page.url(), origin + base);
-      await page.goto(origin + base + "mountains/");
-      const snapshot = () => page.locator("#art").evaluate((el) => el.toDataURL());
-      const initial = await snapshot();
-      await page.locator("#generate").click();
-      assert.notEqual(await snapshot(), initial);
-      await page.goto(origin + base + "publications/");
-      assert((await page.locator(".bibliography li, article p").count()) > 0);
+      assert.doesNotMatch(await page.innerText("body"), /Mountain studies|Personal website/);
+      for (const path of ["blog", "publications", "projects", "cv"]) {
+        const address = base + path + "/";
+        assert(await page.locator('nav a[href="' + address + '"]').count());
+        const response = await page.goto(origin + address);
+        assert.equal(response.status(), 200);
+        assert(await page.locator("article").innerText());
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
       assert.deepEqual(errors, []);
       console.log(width, "px, English and Chinese passed");
       await page.close();

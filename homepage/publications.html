@@ -3,12 +3,14 @@ layout: page
 title: publications
 permalink: /publications/
 nav: true
-nav_order: 1
+nav_order: 2
 ---
+
+<link rel="stylesheet" href="{{ '/personal.css' | relative_url }}" />
 
 {% capture papers %}{% bibliography %}{% endcapture %} {% assign paper_text = papers | strip_html | strip %} {% if paper_text != empty %} {% include
 bib_search.liquid %}
 <div class="publications">{{ papers }}</div>
-{% else %}
+{% else %} {% if site.data.profile.show_examples %}{% include paper_example.liquid %}{% else %}
 <p>No publications listed yet.</p>
-{% endif %}
+{% endif %} {% endif %}

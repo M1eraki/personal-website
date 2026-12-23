@@ -4,6 +4,8 @@
 
 ## 从哪里开始
 
+**先看示例，再填资料。** [profile.yml](./homepage/_data/profile.yml) 顶部的 `show_examples: true` 会在资料缺失时展示占位内容。改为 `false` 即可一次关闭全部示例。示例论文不在 BibTeX 文件里，无需手动删除。首页只展示带 `selected = {true}` 的真实论文；只有示例模式且没有精选条目时才展示论文占位。
+
 在 GitHub 上打开下表中的文件，点击铅笔编辑，用 **Commit changes** 保存。上传文件时进入目标文件夹，点击 **Add file → Upload files**。请先上传照片和 PDF，再填写对应文件名。文件名区分大小写，推荐使用小写英文和短横线。提交到 `main` 会自动公开发布，请只上传允许公开的资料。若要一次发布多项修改，可以先在同一分支编辑，最后合并到 `main`。
 
 | 内容                                 | 编辑位置                                                                  |
@@ -36,6 +38,7 @@ description: "一句话概括你的学术身份和研究方向"
 把照片上传到图片目录，把简历上传到 PDF 目录。在 [profile.yml](./homepage/_data/profile.yml) 中修改已有字段。照片和简历只填文件名。学术主页链接填完整网址。不希望展示的字段保留冒号，删除冒号后面的值即可。
 
 ```yaml
+show_examples: false
 photo: portrait.jpg
 email: "你的公开邮箱"
 github: "https://github.com/M1eraki"
@@ -52,6 +55,9 @@ en:
   news: []
 zh:
   affiliation: "学校 · 院系 · 职位"
+  address: |
+    办公室
+    城市
   bio: |
     第一段介绍目前的研究工作。
 
@@ -87,9 +93,31 @@ zh:
 - 如需预览图，将图片上传到 `homepage/assets/img/publication_preview/`，添加 `preview = {figure.png}`。上传时可以新建该子目录。
 - 没有的字段可以删除。各字段之间要有英文逗号，作者之间使用 `and`。会议论文使用 `@inproceedings` 和 `booktitle`。
 
-## 4. 项目
+## 4. 项目与文章
 
-在 [projects.yml](./homepage/_data/projects.yml) 复制一个以 `- url:` 开头的完整项目，分别编辑 `en` 和 `zh` 下的标题与摘要。外部链接填写完整 URL。可选图片路径写成 `/assets/img/project.jpg`。删除不用的条目即可。若暂时没有项目，把文件内容改为 `[]`。
+在 [projects.yml](./homepage/_data/projects.yml) 中将 `[]` 替换为以下格式，可重复添加多项。图片字段可省略。没有项目时保留 `[]`。
+
+```yaml
+- url: "https://example.org"
+  image: /assets/img/project.jpg
+  en:
+    title: "Project name"
+    summary: "Project description"
+  zh:
+    title: "项目名称"
+    summary: "项目摘要"
+```
+
+在 `homepage/_posts/` 下新建 `YYYY-MM-DD-英文短标题.md`，日期使用实际发布日期。文章会进入 blog 页，最新三篇显示在首页。
+
+```markdown
+---
+layout: page
+title: "文章标题"
+---
+
+在这里写正文。
+```
 
 ## 5. 检查发布
 

@@ -1,0 +1,16 @@
+{% for post in site.posts limit: include.limit %}
+  <div class="update">
+    <time>{{ post.date | date: '%b %d, %Y' }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+  </div>
+{% else %}
+  {% if site.data.profile.show_examples %}
+    <div class="update example">
+      <time>Dec 2025</time
+      ><span>
+        {%- if zh %}示例 · 研究笔记与阅读记录{% else %}Example · Research notes and reading lists{% endif -%}
+      </span>
+    </div>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endif %}
+{% endfor %}

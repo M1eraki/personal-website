@@ -1,87 +1,144 @@
 {% assign profile = site.data.profile %}
 {% assign info = profile[page.lang] %}
+{% assign demo = profile.show_examples %}
 {% if page.lang == 'zh' %}{% assign zh = true %}{% endif %}
 <link rel="stylesheet" href="{{ '/personal.css' | relative_url }}">
 <div class="academic" lang="{{ page.lang }}">
-  {% if profile.photo %}
-    <div class="profile float-right">
-      <img
-        class="img-fluid rounded z-depth-1"
-        src="{{ profile.photo | prepend: '/assets/img/' | relative_url }}"
-        alt="{{ site.first_name | escape }} {{ site.last_name | escape }}"
-      >
-    </div>
-  {% endif %}
   {% if info.affiliation %}
-    <p class="affiliation">{{ info.affiliation | escape }}</p>
+    <div class="affiliation">{{ info.affiliation | markdownify }}</div>
+  {% elsif demo %}
+    <p class="affiliation">
+      {% if zh -%}
+        <span>所在大学</span> · 院系 · 研究组（示例）
+      {%- else -%}
+        <span>University</span> · Department · Research group (example)
+      {%- endif %}
+    </p>
   {% endif %}
-  {{ info.bio | markdownify }}
-  {% if info.research %}
-    <h2>
-      {% if zh %}研究方向{% else %}research interests{% endif %}
-    </h2>
-    {{ info.research | markdownify }}
-  {% endif %}
-  <div class="contacts">
-    {% if profile.email -%}
-      <a href="mailto:{{ profile.email | escape }}">
-        {%- if zh %}邮箱{% else %}Email{% endif -%}
-      </a>
-    {%- endif %}
-    {% if profile.github -%}
-      <a href="{{ profile.github | escape }}">GitHub</a>
-    {%- endif %}
-    {% if profile.scholar -%}
-      <a href="{{ profile.scholar | escape }}">Google Scholar</a>
-    {%- endif %}
-    {% if profile.orcid -%}
-      <a href="{{ profile.orcid | escape }}">ORCID</a>
-    {%- endif %}
-    {% if profile.cv -%}
-      <a href="{{ profile.cv | prepend: '/assets/pdf/' | relative_url }}">
-        {%- if zh %}简历{% else %}CV{% endif %} (PDF)</a
-      >
-    {%- endif %}
-    {% if zh -%}
-      <a href="{{ '/' | relative_url }}" lang="en">English</a>
-    {%- else -%}
-      <a href="{{ '/zh/' | relative_url }}" lang="zh">中文</a>
-    {%- endif %}
+  <div class="clearfix">
+    {% if profile.photo or demo or info.address %}
+      <div class="profile float-right">
+        {% if profile.photo %}
+          <img
+            class="img-fluid rounded z-depth-1"
+            src="{{ profile.photo | prepend: '/assets/img/' | relative_url }}"
+            alt="{{ site.first_name | escape }} {{ site.last_name | escape }}"
+          >
+        {% elsif demo %}
+          <img
+            class="img-fluid rounded z-depth-1"
+            src="{{ '/portrait.svg' | relative_url }}"
+            alt="{% if zh %}照片占位图{% else %}Portrait placeholder{% endif %}"
+          >
+        {% endif %}
+        {% if info.address %}
+          <div class="more-info">{{ info.address | escape | newline_to_br }}</div>
+        {% elsif demo and profile.photo == null %}
+          <div class="more-info">
+            {% if zh -%}
+              办公室（示例）<br>
+              城市，国家
+            {%- else -%}
+              Office (example)<br>
+              City, Country
+            {%- endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if info.bio %}
+      {{ info.bio | markdownify }}
+    {% elsif demo %}
+      {% if zh %}
+        <p>
+          欢迎访问我的学术主页。这里收录了我的<a href="{{ '/publications/' | relative_url }}">论文</a>、<a href="{{ '/projects/' | relative_url }}"
+            >研究项目</a
+          >和<a href="{{ '/blog/' | relative_url }}">研究笔记</a>。
+        </p>
+        <p>
+          <strong>个人简介示例</strong
+          >我目前在［大学］的［研究组］从事［研究领域］相关工作。此前，我在［学校］学习［专业］，期间主要关注［研究问题］。
+        </p>
+      {% else %}
+        <p>
+          Welcome to my academic homepage. Here you can find my <a href="{{ '/publications/' | relative_url }}">publications</a>,
+          <a href="{{ '/projects/' | relative_url }}">projects</a>, and <a href="{{ '/blog/' | relative_url }}">research notes</a>.
+        </p>
+        <p>
+          <strong>Example biography.</strong> I am a [position] in the [research group] at [university]. I previously studied [subject] at
+          [institution], where I worked on [research question].
+        </p>
+      {% endif %}
+    {% endif %}
+    {% if info.research %}
+      {{ info.research | markdownify }}
+    {% elsif demo and info.bio == null %}
+      <p>
+        {% if zh -%}
+          我的研究兴趣包括［方向一］和［方向二］。我希望通过［研究方法］理解［核心问题］。
+        {%- else -%}
+          My research interests include [topic A] and [topic B]. I use [method] to study [specific problem].
+        {%- endif %}
+      </p>
+    {% endif %}
+    <p class="contacts">
+      {% if profile.cv -%}
+        <a href="{{ profile.cv | prepend: '/assets/pdf/' | relative_url }}">CV (PDF)</a> ·
+      {% endif %}
+      {% if zh -%}
+        <a href="{{ '/' | relative_url }}" lang="en">English</a>
+      {%- else -%}
+        <a href="{{ '/zh/' | relative_url }}" lang="zh">中文</a>
+      {%- endif %}
+    </p>
   </div>
-  {% if info.news.size > 0 %}
+  {% if info.news.size > 0 or demo %}
     <h2>
       {% if zh %}动态{% else %}news{% endif %}
     </h2>
-    {% for item in info.news %}
-      <div class="update">
-        <time>{{ item.date | escape }}</time>
-        <div>{{ item.text | markdownify }}</div>
-      </div>
-    {% endfor %}
+    <div class="news">
+      {% for item in info.news %}
+        <div class="update">
+          <time>{{ item.date | escape }}</time>
+          <div>{{ item.text | markdownify }}</div>
+        </div>
+      {% else %}
+        <div class="update example">
+          <time>Mar 2026</time
+          ><span>
+            {%- if zh %}示例 · 论文发表动态{% else %}Example · Publication announcement{% endif -%}
+          </span>
+        </div>
+        <div class="update example">
+          <time>Jan 2026</time
+          ><span>
+            {%- if zh %}示例 · 学术报告与会议日程{% else %}Example · Upcoming talks and conferences{% endif -%}
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if site.posts.size > 0 or demo %}
+    <h2>
+      <a href="{{ '/blog/' | relative_url }}">
+        {%- if zh %}近期文章{% else %}latest posts{% endif -%}
+      </a>
+    </h2>
+    {% include post_list.liquid limit=3 %}
   {% endif %}
   {% capture selected %}{% bibliography --group_by none --query @*[selected=true]* %}{% endcapture %}
   {% assign selected_text = selected | strip_html | strip %}
-  {% if selected_text != empty %}
+  {% if selected_text != empty or demo %}
     <h2>
-      {% if zh %}精选论文{% else %}selected publications{% endif %}
-    </h2>
-    <div class="publications">{{ selected }}</div>
-    <a href="{{ '/publications/' | relative_url }}">
-      {%- if zh %}全部论文{% else %}All publications{% endif %} →</a
-    >
-  {% endif %}
-  {% if site.data.projects.size > 0 %}
-    <h2>
-      {% if zh %}项目{% else %}projects{% endif %}
-    </h2>
-    {% for project in site.data.projects %}
-      <a class="work" href="{{ project.url | relative_url }}">
-        {% if project.image %}<img src="{{ project.image | relative_url }}" alt="">{% endif %}
-        <div>
-          <strong>{{ project[page.lang].title | escape }}</strong>
-          <p>{{ project[page.lang].summary | escape }}</p>
-        </div>
+      <a href="{{ '/publications/' | relative_url }}">
+        {%- if zh %}精选论文{% else %}selected publications{% endif -%}
       </a>
-    {% endfor %}
+    </h2>
+    {% if selected_text != empty %}
+      <div class="publications">{{ selected }}</div>
+    {% elsif demo -%}
+      {%- include paper_example.liquid -%}
+    {%- endif %}
   {% endif %}
+  {% include contact_icons.liquid %}
 </div>

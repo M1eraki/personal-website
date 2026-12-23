@@ -1,17 +1,20 @@
-# 姓名在根目录 _config.yml 中填写。以下字段为空时自动隐藏。
-photo: # 例如 portrait.jpg，图片放在 homepage/assets/img/
+# 改为 false 即可隐藏所有示例。填写实际信息后，相应的示例会自动隐藏。
+show_examples: true
+photo: # portrait.jpg，放在 homepage/assets/img/
 email:
 github: https://github.com/M1eraki
-scholar: # 完整主页网址
+scholar:
 orcid:
-cv: # 例如 cv.pdf，文件放在 homepage/assets/pdf/
+cv: # cv.pdf，放在 homepage/assets/pdf/
 en:
   affiliation:
-  bio: Welcome to my academic homepage. Here you can find my publications and explore my projects.
+  address:
+  bio:
   research:
   news: []
 zh:
   affiliation:
-  bio: 欢迎访问我的学术主页。这里收录我的论文与项目，你也可以在 GitHub 上查看项目源码。
+  address:
+  bio:
   research:
   news: []

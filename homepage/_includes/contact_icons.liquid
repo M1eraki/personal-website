@@ -1,0 +1,24 @@
+<div class="social">
+  <div class="contact-icons">
+    {% for key in site.data.contacts %}
+      {% assign url = profile[key.field] %}
+      {% if url or demo %}
+        {% if url -%}
+          <a href="{% if key.field == 'email' %}mailto:{% endif %}{{ url | escape }}" aria-label="{{ key.title }}" title="{{ key.title }}">
+        {% else -%}
+          {% assign missing = true -%}
+          <span class="example" title="{{ key.title }} (example)" aria-label="{{ key.title }} (example)" role="img">
+        {%- endif %}
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="{{ key.path }}"/>
+        </svg>
+        {% if url %}</a>{% else %}</span>{% endif %}
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% if missing %}
+    <p class="contact-note">
+      {% if zh %}灰色图标为联系方式示例。{% else %}Gray icons are placeholders for contact links.{% endif %}
+    </p>
+  {% endif %}
+</div>
