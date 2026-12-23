@@ -1,3 +1,12 @@
+.post-header h1.post-title,
+.post-header h1.post-title span,
+.navbar a.navbar-brand.title,
+.publications .author em {
+  font-weight: 700 !important;
+}
+.academic .profile.float-right {
+  max-width: 168px;
+}
 .academic .affiliation {
   margin-top: -0.6rem;
 }
