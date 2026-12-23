@@ -53,6 +53,7 @@ async function check() {
         const before = await page.evaluate(() => localStorage.getItem("theme"));
         await theme.click({ timeout: 3000 });
         assert.notEqual(await page.evaluate(() => localStorage.getItem("theme")), before);
+        if (await menu.isVisible()) await menu.click();
         await page.locator(".contacts a[lang]").click();
         await page.waitForURL(origin + base + (lang === "en" ? "zh/" : ""));
         await page.waitForLoadState("load");

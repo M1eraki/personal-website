@@ -2,8 +2,8 @@ source: homepage
 title: blank
 first_name: Chaopeng
 middle_name:
-last_name:Ji
-description: Academic homepage, publications and projects.
+last_name: Ji
+description: Academic homepage of Chaopeng Ji. Find publications on ResearchGate and code on GitHub.
 icon: 🎓
 footer_text: 'Powered by <a href="https://jekyllrb.com/">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio">al-folio</a>.'
 lang: en
@@ -323,8 +323,8 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: []
-  first_name: []
+  last_name: [Ji]
+  first_name: [Chaopeng, C., Chao Peng]
 
   style: apa
   locale: en
