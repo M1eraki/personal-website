@@ -1,0 +1,87 @@
+{% assign profile = site.data.profile %}
+{% assign info = profile[page.lang] %}
+{% if page.lang == 'zh' %}{% assign zh = true %}{% endif %}
+<link rel="stylesheet" href="{{ '/personal.css' | relative_url }}">
+<div class="academic" lang="{{ page.lang }}">
+  {% if profile.photo %}
+    <div class="profile float-right">
+      <img
+        class="img-fluid rounded z-depth-1"
+        src="{{ profile.photo | prepend: '/assets/img/' | relative_url }}"
+        alt="{{ site.first_name | escape }} {{ site.last_name | escape }}"
+      >
+    </div>
+  {% endif %}
+  {% if info.affiliation %}
+    <p class="affiliation">{{ info.affiliation | escape }}</p>
+  {% endif %}
+  {{ info.bio | markdownify }}
+  {% if info.research %}
+    <h2>
+      {% if zh %}研究方向{% else %}research interests{% endif %}
+    </h2>
+    {{ info.research | markdownify }}
+  {% endif %}
+  <div class="contacts">
+    {% if profile.email -%}
+      <a href="mailto:{{ profile.email | escape }}">
+        {%- if zh %}邮箱{% else %}Email{% endif -%}
+      </a>
+    {%- endif %}
+    {% if profile.github -%}
+      <a href="{{ profile.github | escape }}">GitHub</a>
+    {%- endif %}
+    {% if profile.scholar -%}
+      <a href="{{ profile.scholar | escape }}">Google Scholar</a>
+    {%- endif %}
+    {% if profile.orcid -%}
+      <a href="{{ profile.orcid | escape }}">ORCID</a>
+    {%- endif %}
+    {% if profile.cv -%}
+      <a href="{{ profile.cv | prepend: '/assets/pdf/' | relative_url }}">
+        {%- if zh %}简历{% else %}CV{% endif %} (PDF)</a
+      >
+    {%- endif %}
+    {% if zh -%}
+      <a href="{{ '/' | relative_url }}" lang="en">English</a>
+    {%- else -%}
+      <a href="{{ '/zh/' | relative_url }}" lang="zh">中文</a>
+    {%- endif %}
+  </div>
+  {% if info.news.size > 0 %}
+    <h2>
+      {% if zh %}动态{% else %}news{% endif %}
+    </h2>
+    {% for item in info.news %}
+      <div class="update">
+        <time>{{ item.date | escape }}</time>
+        <div>{{ item.text | markdownify }}</div>
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% capture selected %}{% bibliography --group_by none --query @*[selected=true]* %}{% endcapture %}
+  {% assign selected_text = selected | strip_html | strip %}
+  {% if selected_text != empty %}
+    <h2>
+      {% if zh %}精选论文{% else %}selected publications{% endif %}
+    </h2>
+    <div class="publications">{{ selected }}</div>
+    <a href="{{ '/publications/' | relative_url }}">
+      {%- if zh %}全部论文{% else %}All publications{% endif %} →</a
+    >
+  {% endif %}
+  {% if site.data.projects.size > 0 %}
+    <h2>
+      {% if zh %}项目{% else %}projects{% endif %}
+    </h2>
+    {% for project in site.data.projects %}
+      <a class="work" href="{{ project.url | relative_url }}">
+        {% if project.image %}<img src="{{ project.image | relative_url }}" alt="">{% endif %}
+        <div>
+          <strong>{{ project[page.lang].title | escape }}</strong>
+          <p>{{ project[page.lang].summary | escape }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  {% endif %}
+</div>

@@ -1,14 +1,17 @@
-name: M1eraki
-github: https://github.com/M1eraki
-repository: https://github.com/M1eraki/personal-website
-# Optional fields appear only when filled in.
+# 姓名在根目录 _config.yml 中填写。以下字段为空时自动隐藏。
+photo: # 例如 portrait.jpg，图片放在 homepage/assets/img/
 email:
-cv:
+github: https://github.com/M1eraki
+scholar: # 完整主页网址
+orcid:
+cv: # 例如 cv.pdf，文件放在 homepage/assets/pdf/
 en:
-  bio: Welcome to my academic homepage. This is where I share my projects and experiments with code.
+  affiliation:
+  bio: Welcome to my academic homepage. Here you can find my publications and explore my projects.
   research:
-  publications: []
+  news: []
 zh:
-  bio: 欢迎来到我的学术主页。这里记录我的个人项目与编程实验。
+  affiliation:
+  bio: 欢迎访问我的学术主页。这里收录我的论文与项目，你也可以在 GitHub 上查看项目源码。
   research:
-  publications: []
+  news: []

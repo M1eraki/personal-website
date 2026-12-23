@@ -1,0 +1,16 @@
+- url: /mountains/
+  image: /mark.svg
+  en:
+    title: Mountain studies
+    summary: An interactive study of layered mountain silhouettes drawn with JavaScript and Canvas.
+  zh:
+    title: 山间晨曦
+    summary: 用 JavaScript 和 Canvas 绘制层叠山峦，点击即可生成新的风景。
+- url: https://github.com/M1eraki/personal-website
+  image: /pages.svg
+  en:
+    title: Personal website
+    summary: Source code for this bilingual academic site built with Jekyll and al-folio.
+  zh:
+    title: 个人学术主页
+    summary: 基于 Jekyll 和 al-folio 搭建的双语学术主页，附源码与发布流程。

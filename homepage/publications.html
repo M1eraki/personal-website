@@ -1,0 +1,14 @@
+---
+layout: page
+title: publications
+permalink: /publications/
+nav: true
+nav_order: 1
+---
+
+{% capture papers %}{% bibliography %}{% endcapture %} {% assign paper_text = papers | strip_html | strip %} {% if paper_text != empty %} {% include
+bib_search.liquid %}
+<div class="publications">{{ papers }}</div>
+{% else %}
+<p>No publications listed yet.</p>
+{% endif %}

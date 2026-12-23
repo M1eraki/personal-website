@@ -1,9 +1,8 @@
-const theme = document.querySelector("#theme");
 const art = document.querySelector("#art");
-const mini = document.querySelector("#mini");
+
 let seed = 19;
 function draw(canvas) {
-  const dark = document.documentElement.classList.contains("dark");
+  const dark = document.documentElement.dataset.theme === "dark";
   const scale = Math.min(window.devicePixelRatio || 1, 2);
   const w = canvas.clientWidth,
     h = canvas.clientHeight;
@@ -69,29 +68,10 @@ function draw(canvas) {
 }
 function refresh() {
   draw(art);
-  draw(mini);
 }
-function applyTheme(dark) {
-  document.documentElement.classList.toggle("dark", dark);
-  theme.setAttribute("aria-pressed", String(dark));
-  theme
-    .querySelector("path")
-    .setAttribute(
-      "d",
-      dark
-        ? "M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
-        : "M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"
-    );
-  refresh();
-}
-theme.onclick = () => {
-  const dark = !document.documentElement.classList.contains("dark");
-  applyTheme(dark);
-  localStorage.setItem("mode", dark ? "dark" : "light");
-};
 document.querySelector("#generate").onclick = () => {
   seed += 23;
   refresh();
 };
-applyTheme(localStorage.getItem("mode") === "dark");
 new ResizeObserver(refresh).observe(art);
+new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
