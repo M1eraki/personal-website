@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f6f6f6"/><stop offset="1" stop-color="#cccfd3"/></linearGradient>
+    <linearGradient id="ink" x2=".7" y2="1"><stop stop-color="#afb3ba"/><stop offset="1" stop-color="#767a82"/></linearGradient>
+  </defs>
+  <rect width="300" height="360" fill="url(#paper)"/>
+  <g fill="url(#ink)"><ellipse cx="150" cy="127" rx="59" ry="70"/><path d="M17 360Q20 243 102 222L150 273 198 222Q280 243 283 360Z"/></g>
+  <text x="150" y="325" fill="white" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="3">PHOTO</text>
+</svg>
