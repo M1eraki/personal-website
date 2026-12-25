@@ -14,39 +14,59 @@ appointments:
     lab: CEREA, École nationale des ponts et chaussées, Paris, France
 en:
   position: Postdoctoral Researcher
-  affiliation: École nationale des ponts et chaussées · CEREA
-  address: |
-    CEREA
-    Paris, France
+  affiliation: École nationale des ponts et chaussées · CEREA, Paris, France
   bio: |
     I study how bursts of westerly winds over the tropical Pacific affect the development of El Niño. My work examines how representing these bursts in climate models changes our ability to simulate and predict the El Niño–Southern Oscillation (ENSO).
 
     I also work on ensemble forecasting. I study how perturbations to initial conditions and model physics can represent forecast uncertainty, and how diffusion models can capture the variability of westerly wind bursts.
   research: |
     My current research focuses on interpreting AI weather models. I am particularly interested in which signals these models use to predict the onset of the Madden–Julian Oscillation (MJO).
-  news:
-    - date: "Aug 2026"
-      text: "Our [study of MJO initiation](https://www.researchgate.net/publication/408563211_MJO_Initiation_Predictability_in_an_AI-CNOP_Framework_Unraveling_Precursor_Signals_of_Primary_MJO_Events) appeared in *Advances in Atmospheric Sciences*."
-    - date: "Dec 2025"
-      text: "I began my postdoctoral research at Institut Polytechnique de Paris."
-    - date: "Jul 2025"
-      text: "Our [work on forecasting super El Niño events](https://www.researchgate.net/publication/394268734_Toward_skillful_forecasting_of_super_El_Nino_events_using_a_diffusion-based_westerly_wind_burst_parameterization) appeared in *npj Climate and Atmospheric Science*."
+  interests:
+    - area: AI weather forecasting
+      topics: data-driven weather prediction, diffusion models, Transformer-based models.
+    - area: Climate predictability
+      topics: ENSO prediction, MJO dynamics, ensemble forecasting, and uncertainty quantification.
+    - area: Nonlinear optimization
+      topics: conditional nonlinear optimal perturbation and predictability analysis.
+  experience:
+    - role: Postdoctoral Researcher
+      dates: 01/12/2025 – Present
+      institution: École des Ponts, Institut Polytechnique de Paris
+      location: Champs-sur-Marne, France
+    - role: Doctor of Science
+      dates: 01/09/2020 – 30/09/2025
+      institution: Atmospheric Science, Fudan University
+      location: Shanghai, China
+    - role: Bachelor of Science
+      dates: 01/09/2016 – 30/06/2020
+      institution: Mathematics and Applied Mathematics, Henan University
+      location: Kaifeng, Henan, China
 zh:
   position: 博士后研究员
-  affiliation: École nationale des ponts et chaussées · CEREA
-  address: |
-    CEREA
-    法国巴黎
+  affiliation: École nationale des ponts et chaussées · CEREA，法国巴黎
   bio: |
     我研究热带太平洋上的西风爆发如何影响厄尔尼诺事件的发展，尤其关注气候模式对西风爆发的描述如何影响厄尔尼诺–南方涛动（ENSO）的模拟和预测。
 
     在集合预报方面，我研究如何通过初始场扰动和模式扰动刻画预报的不确定性，也探索如何用扩散模型描述西风爆发的变化。
   research: |
     我目前关注人工智能天气预报模型的可解释性，尤其希望了解模型利用哪些前兆信号来预测马登–朱利安振荡（MJO）的发生。
-  news:
-    - date: "2026 年 8 月"
-      text: "关于 [MJO 初生可预报性](https://www.researchgate.net/publication/408563211_MJO_Initiation_Predictability_in_an_AI-CNOP_Framework_Unraveling_Precursor_Signals_of_Primary_MJO_Events) 的研究发表于 *Advances in Atmospheric Sciences*。"
-    - date: "2025 年 12 月"
-      text: "在 Institut Polytechnique de Paris 开始博士后研究。"
-    - date: "2025 年 7 月"
-      text: "关于 [超级厄尔尼诺事件预测](https://www.researchgate.net/publication/394268734_Toward_skillful_forecasting_of_super_El_Nino_events_using_a_diffusion-based_westerly_wind_burst_parameterization) 的研究发表于 *npj Climate and Atmospheric Science*。"
+  interests:
+    - area: 人工智能天气预报
+      topics: 数据驱动的天气预报、扩散模型、基于 Transformer 的模型。
+    - area: 气候可预报性
+      topics: ENSO 预测、MJO 动力学、集合预报与不确定性量化。
+    - area: 非线性优化
+      topics: 条件非线性最优扰动与可预报性分析。
+  experience:
+    - role: 博士后研究员
+      dates: 2025/12/01 – 至今
+      institution: École des Ponts, Institut Polytechnique de Paris
+      location: 法国 Champs-sur-Marne
+    - role: 理学博士
+      dates: 2020/09/01 – 2025/09/30
+      institution: 复旦大学 · 大气科学
+      location: 中国上海
+    - role: 理学学士
+      dates: 2016/09/01 – 2020/06/30
+      institution: 河南大学 · 数学与应用数学
+      location: 中国河南开封

@@ -54,6 +54,9 @@ async function check() {
         assert.equal(await page.locator("html").getAttribute("lang"), lang);
         assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), page.url().replace(origin, "https://m1eraki.github.io"));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        assert.equal(await page.locator("a[href*='/blog']").count(), 0, "Blog should not be linked");
+        assert.equal(await page.locator(".academic .publications .bibliography > li").count(), 3, "Home should list three publications");
+        assert.equal((await page.locator(".academic").innerText()).split("CEREA").length - 1, 1, "CEREA should appear once");
         assert.doesNotMatch(await page.content(), /You R\. Name|["']\/al-folio\/|example_pdf/);
         for (const href of await page
           .locator(".academic a[href^='/'], .academic img[src^='/']")
@@ -76,7 +79,7 @@ async function check() {
       }
       assert.equal(page.url(), origin + base);
       assert.doesNotMatch(await page.innerText("body"), /Mountain studies|Personal website/);
-      for (const path of ["blog", "publications", "projects", "cv"]) {
+      for (const path of ["publications", "projects", "cv"]) {
         const address = base + path + "/";
         assert(await page.locator('nav a[href="' + address + '"]').count());
         const response = await page.goto(origin + address);

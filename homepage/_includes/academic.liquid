@@ -79,9 +79,9 @@
     {% elsif demo %}
       {% if zh %}
         <p>
-          欢迎访问我的学术主页。这里收录了我的<a href="{{ '/publications/' | relative_url }}">论文</a>、<a href="{{ '/projects/' | relative_url }}"
+          欢迎访问我的学术主页。这里收录了我的<a href="{{ '/publications/' | relative_url }}">论文</a>和<a href="{{ '/projects/' | relative_url }}"
             >研究项目</a
-          >和<a href="{{ '/blog/' | relative_url }}">研究笔记</a>。
+          >。
         </p>
         <p>
           <strong>个人简介示例</strong
@@ -89,8 +89,8 @@
         </p>
       {% else %}
         <p>
-          Welcome to my academic homepage. Here you can find my <a href="{{ '/publications/' | relative_url }}">publications</a>,
-          <a href="{{ '/projects/' | relative_url }}">projects</a>, and <a href="{{ '/blog/' | relative_url }}">research notes</a>.
+          Welcome to my academic homepage. Here you can find my <a href="{{ '/publications/' | relative_url }}">publications</a> and
+          <a href="{{ '/projects/' | relative_url }}">projects</a>.
         </p>
         <p>
           <strong>Example biography.</strong> I am a [position] in the [research group] at [university]. I previously studied [subject] at
@@ -121,46 +121,56 @@
       {%- endif %}
     </p>
   </div>
-  {% if info.news.size > 0 or demo %}
+  {% if info.interests.size > 0 %}
     <h2>
-      {% if zh %}动态{% else %}news{% endif %}
+      {% if zh %}研究兴趣{% else %}Research Interests{% endif %}
     </h2>
-    <div class="news">
-      {% for item in info.news %}
-        <div class="update">
-          <time>{{ item.date | escape }}</time>
-          <div>{{ item.text | markdownify }}</div>
-        </div>
-      {% else %}
-        <div class="update example">
-          <time>Mar 2026</time
-          ><span>
-            {%- if zh %}示例 · 论文发表动态{% else %}Example · Publication announcement{% endif -%}
-          </span>
-        </div>
-        <div class="update example">
-          <time>Jan 2026</time
-          ><span>
-            {%- if zh %}示例 · 学术报告与会议日程{% else %}Example · Upcoming talks and conferences{% endif -%}
-          </span>
-        </div>
+    <ul class="interests">
+      {% for item in info.interests %}
+        <li>
+          <strong>
+            {{- item.area | escape -}}
+            {%- if zh %}：{% else %}:{% endif -%}
+          </strong>
+          {{ item.topics | escape }}
+        </li>
       {% endfor %}
-    </div>
+    </ul>
   {% endif %}
-  {% if site.posts.size > 0 or demo %}
+  {% if info.experience.size > 0 or demo %}
     <h2>
-      <a href="{{ '/blog/' | relative_url }}">
-        {%- if zh %}近期文章{% else %}latest posts{% endif -%}
-      </a>
+      {% if zh %}教育与科研经历{% else %}Education &amp; Research Experience{% endif %}
     </h2>
-    {% include post_list.liquid limit=3 %}
+    {% for item in info.experience %}
+      <div class="experience">
+        <strong>{{ item.role | escape }}</strong>
+        <span class="experience-meta">{{ item.dates | escape }}</span>
+        <span>{{ item.institution | escape }}</span>
+        <span class="experience-meta">{{ item.location | escape }}</span>
+      </div>
+    {% else %}
+      <div class="experience example">
+        <strong>
+          {%- if zh %}学位或职位（示例）{% else %}Degree or position (example){% endif -%}
+        </strong>
+        <span class="experience-meta">
+          {%- if zh %}起止时间{% else %}Dates{% endif -%}
+        </span>
+        <span>
+          {%- if zh %}专业，学校或机构{% else %}Field, institution{% endif -%}
+        </span>
+        <span class="experience-meta">
+          {%- if zh %}城市，国家{% else %}City, country{% endif -%}
+        </span>
+      </div>
+    {% endfor %}
   {% endif %}
-  {% capture selected %}{% bibliography --group_by none --query @*[selected=true]* %}{% endcapture %}
+  {% capture selected %}{% bibliography --group_by none --query @*[selected=true]* --max 3 %}{% endcapture %}
   {% assign selected_text = selected | strip_html | strip %}
   {% if selected_text != empty or demo %}
     <h2>
       <a href="{{ '/publications/' | relative_url }}">
-        {%- if zh %}精选论文{% else %}selected publications{% endif -%}
+        {%- if zh %}精选论文{% else %}Selected Publications{% endif -%}
       </a>
     </h2>
     {% if selected_text != empty %}
