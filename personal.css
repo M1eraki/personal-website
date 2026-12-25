@@ -117,18 +117,29 @@
 .academic h2 a:hover {
   color: var(--global-theme-color);
 }
-.update {
+.academic .interests {
+  padding-left: 1.25rem;
+}
+.academic .interests li {
+  margin-bottom: 0.35rem;
+}
+.experience {
   display: grid;
-  grid-template-columns: 8rem 1fr;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
   padding: 0.5rem 0;
-  align-items: baseline;
 }
-.update p {
-  margin: 0;
+.experience-meta {
+  text-align: right;
+  color: color-mix(in srgb, var(--global-text-color) 64%, var(--global-bg-color));
 }
-.update time {
-  font-weight: 500;
-  font-size: 0.95rem;
+/* Without a badge or thumbnail, let papers start at the section heading. */
+.academic .publications .abbr:not(:has(*)) {
+  display: none;
+}
+.academic .publications .abbr:not(:has(*)) + .col-sm-8 {
+  flex: 0 0 100%;
+  max-width: 100%;
 }
 .paper-example {
   display: flex;
@@ -214,8 +225,11 @@
     width: 72px;
     height: 56px;
   }
-  .update {
-    display: block;
+  .experience {
+    grid-template-columns: 1fr;
+  }
+  .experience-meta {
+    text-align: left;
   }
 }
 
@@ -247,14 +261,4 @@
   border: 1.6px solid currentColor;
   border-radius: 50%;
   background: linear-gradient(90deg, currentColor 50%, transparent 50%);
-}
-@media (max-width: 576px) {
-  .update time {
-    margin-right: 1rem;
-  }
-  .update {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
 }
