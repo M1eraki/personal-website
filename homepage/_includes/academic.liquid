@@ -3,81 +3,77 @@
 {% assign demo = profile.show_examples %}
 {% if page.lang == 'zh' %}{% assign zh = true %}{% endif %}
 <link rel="stylesheet" href="{{ '/personal.css' | relative_url }}">
-<div class="academic" lang="{{ page.lang }}">
-  {% if info.position %}
-    <p class="academic-position">{{ info.position | escape }}</p>
-  {% endif %}
-  {% if info.affiliation %}
-    <div class="affiliation">{{ info.affiliation | markdownify }}</div>
-  {% elsif demo %}
-    <p class="affiliation">
-      {% if zh -%}
-        <span>所在大学</span> · 院系 · 研究组（示例）
-      {%- else -%}
-        <span>University</span> · Department · Research group (example)
-      {%- endif %}
-    </p>
-  {% endif %}
-  {% if profile.scholar or profile.github or profile.email %}
-    <div class="profile-links">
-      {% if profile.scholar %}
-        <a href="{{ profile.scholar | escape }}">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M1 9 12 4l11 5-11 5zM5 11v6q7 6 14 0v-6m3-1v6"/>
-          </svg>
-          Google Scholar
-        </a>
-      {% endif %}
-      {% if profile.github %}
-        <a href="{{ profile.github | escape }}">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 22v-3c-4 1-4-2-6-3m12 6v-3.5q0-2-1-2.5c4-.5 7-2 7-7q0-2.5-2-4c.5-1.6.4-2.5.1-3.5Q17 1.5 15 3a13 13 0 0 0-6 0Q7 1.5 4.9 1.5C4.6 2.5 4.5 3.4 5 5Q3 6.5 3 9c0 5 3 6.5 7 7q-1 .5-1 2.5v1"/>
-          </svg>
-          GitHub
-        </a>
-      {% endif %}
-      {% if profile.email %}
-        <a href="mailto:{{ profile.email | escape }}">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="5" width="20" height="14" rx="3"/>
-            <path d="m3 7 9 7 9-7"/>
-          </svg>
-          {{ profile.email | escape }}
-        </a>
-      {% endif %}
-    </div>
-  {% endif %}
-  <div class="clearfix">
-    {% if profile.photo or demo or info.address %}
-      <div class="profile float-right">
+<article class="post academic" lang="{{ page.lang }}">
+  <header class="post-header academic-header">
+    {% if profile.photo or demo %}
+      <div class="academic-portrait">
         {% if profile.photo %}
           <img
-            class="img-fluid rounded z-depth-1"
+            class="rounded z-depth-1"
             src="{{ profile.photo | prepend: '/assets/img/' | relative_url }}"
             alt="{{ site.first_name | escape }} {{ site.last_name | escape }}"
           >
         {% elsif demo %}
           <img
-            class="img-fluid rounded z-depth-1"
+            class="rounded z-depth-1"
             src="{{ '/portrait.svg' | relative_url }}"
             alt="{% if zh %}照片占位图{% else %}Portrait placeholder{% endif %}"
           >
         {% endif %}
-        {% if info.address %}
-          <div class="more-info">{{ info.address | escape | newline_to_br }}</div>
-        {% elsif demo and profile.photo == null %}
-          <div class="more-info">
-            {% if zh -%}
-              办公室（示例）<br>
-              城市，国家
-            {%- else -%}
-              Office (example)<br>
-              City, Country
-            {%- endif %}
-          </div>
-        {% endif %}
       </div>
     {% endif %}
+    <div class="academic-details">
+      <h1 class="post-title">
+        {{ site.first_name | escape }}
+        {{ site.middle_name | escape }}
+        {{ site.last_name | escape }}
+      </h1>
+      {% if info.position %}
+        <p class="academic-position">{{ info.position | escape }}</p>
+      {% endif %}
+      {% if info.affiliation %}
+        <div class="affiliation">{{ info.affiliation | markdownify }}</div>
+      {% elsif demo %}
+        <p class="affiliation">
+          {% if zh -%}
+            <span>所在大学</span> · 院系 · 研究组（示例）
+          {%- else -%}
+            <span>University</span> · Department · Research group (example)
+          {%- endif %}
+        </p>
+      {% endif %}
+      {% if profile.scholar or profile.github or profile.email %}
+        <div class="profile-links">
+          {% if profile.scholar %}
+            <a href="{{ profile.scholar | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 9 12 4l11 5-11 5zM5 11v6q7 6 14 0v-6m3-1v6"/>
+              </svg>
+              Google Scholar
+            </a>
+          {% endif %}
+          {% if profile.github %}
+            <a href="{{ profile.github | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 22v-3c-4 1-4-2-6-3m12 6v-3.5q0-2-1-2.5c4-.5 7-2 7-7q0-2.5-2-4c.5-1.6.4-2.5.1-3.5Q17 1.5 15 3a13 13 0 0 0-6 0Q7 1.5 4.9 1.5C4.6 2.5 4.5 3.4 5 5Q3 6.5 3 9c0 5 3 6.5 7 7q-1 .5-1 2.5v1"/>
+              </svg>
+              GitHub
+            </a>
+          {% endif %}
+          {% if profile.email %}
+            <a href="mailto:{{ profile.email | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="3"/>
+                <path d="m3 7 9 7 9-7"/>
+              </svg>
+              {{ profile.email | escape }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </header>
+  <div>
     {% if info.bio %}
       {{ info.bio | markdownify }}
     {% elsif demo %}
@@ -114,6 +110,7 @@
       </p>
     {% endif %}
     <p class="contacts">
+      {% if info.address %}{{ info.address | strip | escape | newline_to_br | replace: '<br />', ', ' }} · {% endif %}
       {% if profile.cv -%}
         <a href="{{ profile.cv | prepend: '/assets/pdf/' | relative_url }}">CV (PDF)</a> ·
       {% endif %}
@@ -173,4 +170,4 @@
     {%- endif %}
   {% endif %}
   {% include contact_icons.liquid %}
-</div>
+</article>

@@ -35,6 +35,15 @@ async function check() {
       await page.route("https://**", (route) => route.abort());
       await page.goto(origin + base);
       for (const lang of ["en", "zh"]) {
+        const portrait = page.locator(".academic-portrait img");
+        if (await portrait.count()) {
+          const photo = await portrait.boundingBox();
+          const name = await page.locator("h1.post-title").boundingBox();
+          const details = await page.locator(".academic-details").boundingBox();
+          assert(await portrait.evaluate((img) => img.naturalWidth > 0));
+          assert(photo.x + photo.width < name.x, "Portrait should sit left of the name");
+          assert(Math.abs(photo.y - name.y) < 1 && Math.abs(photo.height - details.height) < 1, "Portrait should match the profile height");
+        }
         const weights = await page
           .locator("h1.post-title")
           .evaluate((h) => [h, ...h.querySelectorAll("span")].map((el) => Number(getComputedStyle(el).fontWeight)));
