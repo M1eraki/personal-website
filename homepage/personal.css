@@ -13,6 +13,7 @@
   color: color-mix(in srgb, var(--global-text-color) 64%, var(--global-bg-color));
 }
 .academic .affiliation p {
+  text-wrap: balance;
   color: inherit;
   margin-bottom: 0.4rem;
 }

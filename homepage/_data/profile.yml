@@ -14,7 +14,7 @@ appointments:
     lab: CEREA, École nationale des ponts et chaussées, Paris, France
 en:
   position: Postdoctoral Researcher
-  affiliation: École des Ponts ParisTech · CEREA
+  affiliation: École nationale des ponts et chaussées · CEREA
   address: |
     CEREA
     Paris, France
@@ -33,7 +33,7 @@ en:
       text: "Our [work on forecasting super El Niño events](https://www.researchgate.net/publication/394268734_Toward_skillful_forecasting_of_super_El_Nino_events_using_a_diffusion-based_westerly_wind_burst_parameterization) appeared in *npj Climate and Atmospheric Science*."
 zh:
   position: 博士后研究员
-  affiliation: École des Ponts ParisTech · CEREA
+  affiliation: École nationale des ponts et chaussées · CEREA
   address: |
     CEREA
     法国巴黎
