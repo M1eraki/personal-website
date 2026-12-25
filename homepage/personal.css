@@ -133,6 +133,14 @@
   text-align: right;
   color: color-mix(in srgb, var(--global-text-color) 64%, var(--global-bg-color));
 }
+/* Without a badge or thumbnail, let papers start at the section heading. */
+.academic .publications .abbr:not(:has(*)) {
+  display: none;
+}
+.academic .publications .abbr:not(:has(*)) + .col-sm-8 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
 .paper-example {
   display: flex;
   gap: 1.6rem;

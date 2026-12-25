@@ -98,17 +98,6 @@
         </p>
       {% endif %}
     {% endif %}
-    {% if info.research %}
-      {{ info.research | markdownify }}
-    {% elsif demo and info.bio == null %}
-      <p>
-        {% if zh -%}
-          我的研究兴趣包括［方向一］和［方向二］。我希望通过［研究方法］理解［核心问题］。
-        {%- else -%}
-          My research interests include [topic A] and [topic B]. I use [method] to study [specific problem].
-        {%- endif %}
-      </p>
-    {% endif %}
     <p class="contacts">
       {% if info.address %}{{ info.address | strip | escape | newline_to_br | replace: '<br />', ', ' }} · {% endif %}
       {% if profile.cv -%}

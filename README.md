@@ -51,7 +51,7 @@ en:
     Write your biography here.
 
     A second paragraph can include [a link](https://example.org).
-  research: "Current research"
+  research: "Current research, shown on the CV page"
   interests:
     - area: "Research area"
       topics: "topic A, topic B."
@@ -62,7 +62,6 @@ zh:
     第一段介绍目前的研究工作。
 
     第二段可以写教育背景、导师或合作经历。
-  research: "目前的研究"
   interests:
     - area: "研究方向"
       topics: "主题一、主题二。"
@@ -73,7 +72,7 @@ zh:
       location: "城市"
 ```
 
-英文版和中文版独立编辑。`bio` 和 `research` 支持 Markdown。经历按文件顺序显示，最新的一条放在最前。没有经历时使用 `experience: []`。保留每层两个空格的缩进。
+英文版和中文版独立编辑。`bio` 可省略，省略后首页不显示简介。英文 `research` 只显示在 CV 页。两者都支持 Markdown。经历按文件顺序显示，最新的一条放在最前。没有经历时使用 `experience: []`。保留每层两个空格的缩进。
 
 ## 3. 出版物
 

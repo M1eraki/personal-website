@@ -56,6 +56,10 @@ async function check() {
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert.equal(await page.locator("a[href*='/blog']").count(), 0, "Blog should not be linked");
         assert.equal(await page.locator(".academic .publications .bibliography > li").count(), 3, "Home should list three publications");
+        const heading = await page.locator(".academic h2", { has: page.locator("a[href$='/publications/']") }).boundingBox();
+        for (const title of await page.locator(".academic .publications .title").all()) {
+          assert(Math.abs((await title.boundingBox()).x - heading.x) < 1, "Papers should align with their heading");
+        }
         assert.equal((await page.locator(".academic").innerText()).split("CEREA").length - 1, 1, "CEREA should appear once");
         assert.doesNotMatch(await page.content(), /You R\. Name|["']\/al-folio\/|example_pdf/);
         for (const href of await page
