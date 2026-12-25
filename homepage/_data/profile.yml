@@ -2,8 +2,9 @@ show_examples: false
 photo: chaopeng-ji-portrait.jpg
 email:
 github: https://github.com/M1eraki
+github_dashboard: https://github.com/dashboard
 researchgate: https://www.researchgate.net/profile/Chaopeng-Ji
-scholar:
+scholar: https://scholar.google.com/citations?user=Ltrjy0IAAAAJ&hl=zh-CN
 orcid:
 cv:
 degree: Doctor of Science
@@ -13,7 +14,8 @@ appointments:
     institution: Institut Polytechnique de Paris
     lab: CEREA, École nationale des ponts et chaussées, Paris, France
 en:
-  affiliation: Postdoctoral researcher · Institut Polytechnique de Paris
+  position: Postdoctoral Researcher
+  affiliation: École des Ponts ParisTech · CEREA
   address: |
     CEREA
     Paris, France
@@ -31,7 +33,8 @@ en:
     - date: "Jul 2025"
       text: "Our [work on forecasting super El Niño events](https://www.researchgate.net/publication/394268734_Toward_skillful_forecasting_of_super_El_Nino_events_using_a_diffusion-based_westerly_wind_burst_parameterization) appeared in *npj Climate and Atmospheric Science*."
 zh:
-  affiliation: 博士后研究员 · Institut Polytechnique de Paris
+  position: 博士后研究员
+  affiliation: École des Ponts ParisTech · CEREA
   address: |
     CEREA
     法国巴黎

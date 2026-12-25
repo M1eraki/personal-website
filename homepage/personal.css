@@ -8,7 +8,53 @@
   max-width: 220px;
 }
 .academic .affiliation {
-  margin-top: -0.6rem;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: color-mix(in srgb, var(--global-text-color) 64%, var(--global-bg-color));
+}
+.academic .affiliation p {
+  color: inherit;
+  margin-bottom: 0.4rem;
+}
+.academic .academic-position {
+  margin: -0.55rem 0 0.35rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-bottom: 1.4rem;
+}
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--global-text-color) 64%, var(--global-bg-color));
+}
+.profile-links svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: var(--global-text-color);
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.profile-links a:is(:hover, :focus-visible) {
+  color: var(--global-theme-color);
+}
+@media (max-width: 480px) {
+  .profile-links {
+    column-gap: 0.8rem;
+  }
+  .profile-links a {
+    font-size: 1rem;
+    gap: 0.35rem;
+  }
 }
 .affiliation span {
   color: var(--global-theme-color);
