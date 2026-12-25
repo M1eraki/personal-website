@@ -6,23 +6,17 @@ nav: true
 nav_order: 4
 ---
 
-{% if site.data.profile.cv %}
-<a href="{{ site.data.profile.cv | prepend: '/assets/pdf/' | relative_url }}">Download CV (PDF)</a>
-{% elsif site.data.profile.appointments.size > 0 %}
-<p>
-  <strong>{{ site.first_name | escape }} {{ site.last_name | escape }}</strong>{% if site.data.profile.degree %}, {{ site.data.profile.degree | escape
-  }}{% endif %}
-</p>
-<h2>Academic appointments</h2>
-{% for item in site.data.profile.appointments %}
-<p>
-  <strong>{{ item.role | escape }}</strong> · {{ item.dates | escape }}<br />
-  {{ item.institution | escape }}<br />{{ item.lab | escape }}
-</p>
-{% endfor %}
-<h2>Research</h2>
-{{ site.data.profile.en.research | markdownify }}
-<p><a href="{{ '/publications/' | relative_url }}">Publications</a> · <a href="{{ site.data.profile.researchgate | escape }}">ResearchGate</a></p>
+<link rel="stylesheet" href="{{ '/personal.css' | relative_url }}" />
+{% if site.data.profile.cv %} {% assign cv = site.data.profile.cv | prepend: '/assets/pdf/' | relative_url %}
+<p><a href="{{ cv }}">Open CV (PDF)</a></p>
+<object
+  class="cv-viewer"
+  data="{{ cv }}#navpanes=0&amp;view=FitH"
+  type="application/pdf"
+  aria-label="CV of {{ site.first_name | escape }} {{ site.last_name | escape }}"
+>
+  <p>This browser cannot show the PDF here. Use the link above to open it.</p>
+</object>
 {% elsif site.data.profile.show_examples %}
 <p>Example CV layout</p>
 <h2>Education</h2>

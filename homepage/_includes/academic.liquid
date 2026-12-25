@@ -100,9 +100,6 @@
     {% endif %}
     <p class="contacts">
       {% if info.address %}{{ info.address | strip | escape | newline_to_br | replace: '<br />', ', ' }} · {% endif %}
-      {% if profile.cv -%}
-        <a href="{{ profile.cv | prepend: '/assets/pdf/' | relative_url }}">CV (PDF)</a> ·
-      {% endif %}
       {% if zh -%}
         <a href="{{ '/' | relative_url }}" lang="en">English</a>
       {%- else -%}

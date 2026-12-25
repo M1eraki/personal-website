@@ -133,6 +133,18 @@
   text-align: right;
   color: color-mix(in srgb, var(--global-text-color) 64%, var(--global-bg-color));
 }
+/* Phones open the PDF from the link; their browsers do not embed it well. */
+.cv-viewer {
+  display: block;
+  width: 100%;
+  height: 90vh;
+  min-height: 40rem;
+}
+@media (max-width: 576px) {
+  .cv-viewer {
+    display: none;
+  }
+}
 /* Without a badge or thumbnail, let papers start at the section heading. */
 .academic .publications .abbr:not(:has(*)) {
   display: none;

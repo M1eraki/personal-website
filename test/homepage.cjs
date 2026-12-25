@@ -6,7 +6,13 @@ const { chromium } = require("playwright");
 
 const base = "/personal-website/";
 const root = path.resolve(process.env.SITE_DIR || "_site");
-const mime = { ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".html": "text/html; charset=utf-8" };
+const mime = {
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".svg": "image/svg+xml",
+  ".pdf": "application/pdf",
+  ".html": "text/html; charset=utf-8",
+};
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, "http://localhost").pathname;
   const file = path.resolve(root, url.slice(base.length) + (url.endsWith("/") ? "index.html" : ""));
@@ -94,6 +100,8 @@ async function check() {
         assert(await page.locator("article").innerText());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
+      const cv = await page.locator("article a[href$='.pdf']").getAttribute("href");
+      assert(fs.existsSync(path.resolve(root, cv.slice(base.length))), "Missing CV: " + cv);
       assert.deepEqual(errors, []);
       console.log(width, "px, English and Chinese passed");
       await page.close();

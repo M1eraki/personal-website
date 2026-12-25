@@ -5,19 +5,10 @@ github: https://github.com/M1eraki
 researchgate: https://www.researchgate.net/profile/Chaopeng-Ji
 scholar: https://scholar.google.com/citations?user=Ltrjy0IAAAAJ&hl=zh-CN
 orcid:
-cv:
-degree: Doctor of Science
-appointments:
-  - dates: December 2025 – present
-    role: Postdoctoral researcher
-    institution: Institut Polytechnique de Paris
-    lab: CEREA, École nationale des ponts et chaussées, Paris, France
+cv: chaopeng-ji-cv.pdf
 en:
   position: Postdoctoral Researcher
   affiliation: École nationale des ponts et chaussées · CEREA, Paris, France
-  # Shown on the CV page only.
-  research: |
-    My current research focuses on interpreting AI weather models. I am particularly interested in which signals these models use to predict the onset of the Madden–Julian Oscillation (MJO).
   interests:
     - area: AI weather forecasting
       topics: data-driven weather prediction, diffusion models, Transformer-based models.

@@ -51,7 +51,6 @@ en:
     Write your biography here.
 
     A second paragraph can include [a link](https://example.org).
-  research: "Current research, shown on the CV page"
   interests:
     - area: "Research area"
       topics: "topic A, topic B."
@@ -72,7 +71,7 @@ zh:
       location: "城市"
 ```
 
-英文版和中文版独立编辑。`bio` 可省略，省略后首页不显示简介。英文 `research` 只显示在 CV 页。两者都支持 Markdown。经历按文件顺序显示，最新的一条放在最前。没有经历时使用 `experience: []`。保留每层两个空格的缩进。
+英文版和中文版独立编辑。`bio` 支持 Markdown，可省略，省略后首页不显示简介。`cv` 指定的 PDF 显示在 CV 页；PDF 会公开并留在 Git 历史中，上传前请去掉手机号、出生日期等隐私信息。经历按文件顺序显示，最新的一条放在最前。没有经历时使用 `experience: []`。保留每层两个空格的缩进。
 
 ## 3. 出版物
 
