@@ -11,7 +11,7 @@ en:
   affiliation: École nationale des ponts et chaussées · CEREA, Paris, France
   interests:
     - area: AI weather forecasting
-      topics: data-driven weather prediction, diffusion models, Transformer-based models.
+      topics: Explainable AI, data-driven weather prediction, generative models.
     - area: Climate predictability
       topics: ENSO prediction, MJO dynamics, ensemble forecasting, and uncertainty quantification.
     - area: Nonlinear optimization
@@ -34,7 +34,7 @@ zh:
   affiliation: École nationale des ponts et chaussées · CEREA，法国巴黎
   interests:
     - area: 人工智能天气预报
-      topics: 数据驱动的天气预报、扩散模型、基于 Transformer 的模型。
+      topics: 可解释人工智能、数据驱动的天气预报、生成模型。
     - area: 气候可预报性
       topics: ENSO 预测、MJO 动力学、集合预报与不确定性量化。
     - area: 非线性优化
