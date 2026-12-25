@@ -55,6 +55,9 @@ async function check() {
         assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), page.url().replace(origin, "https://m1eraki.github.io"));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert.equal(await page.locator("a[href*='/blog']").count(), 0, "Blog should not be linked");
+        for (const label of await page.locator("nav .nav-link").allTextContents()) {
+          assert.doesNotMatch(label.trim(), /^[a-z]/, "Navigation labels should be capitalized");
+        }
         assert.equal(await page.locator(".academic .publications .bibliography > li").count(), 3, "Home should list three publications");
         const heading = await page.locator(".academic h2", { has: page.locator("a[href$='/publications/']") }).boundingBox();
         for (const title of await page.locator(".academic .publications .title").all()) {
